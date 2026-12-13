@@ -2077,6 +2077,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/hwcomposer.mtk_common.so",
             ],
             shared_libs: [
+                "libprocessgroup_shim",
                 "libutils",
                 "libcutils",
                 "liblog",
@@ -2090,7 +2091,6 @@ cc_prebuilt_library_shared {
                 "libhwbinder",
                 "libhidltransport",
                 "libprocessgroup",
-                "libprocessgroup_shim",
                 "libbase",
                 "libnativewindow",
                 "libladder",
@@ -2942,7 +2942,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so",
             ],
             shared_libs: [
-                "libbase_shim",
+                "libbase",
                 "libcutils",
                 "libhardware",
                 "libhidlbase",
@@ -18443,7 +18443,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libnvram.so",
             ],
             shared_libs: [
-                "libbase",
+                "libbase_shim",
                 "libcutils",
                 "libbase",
                 "liblog",
@@ -18948,8 +18948,9 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libsysenv.so",
             ],
             shared_libs: [
-                "libbase",
+                "libbase_shim",
                 "liblog",
+                "libbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -23862,6 +23863,33 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libmnl_mtk",
+    stem: "libmnl",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/mt6789/libmnl.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "mt6789",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libmsnr",
     owner: "xiaomi",
     strip: {
@@ -27650,8 +27678,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-
-
 cc_prebuilt_library_shared {
     name: "vendor.mediatek.hardware.camera.atms@1.0",
     owner: "xiaomi",
@@ -28334,9 +28360,6 @@ cc_prebuilt_library_shared {
     prefer: true,
     soc_specific: true,
 }
-
-
-
 
 cc_prebuilt_library_shared {
     name: "vendor.mediatek.hardware.neuropilot.agent@1.0",
@@ -29451,10 +29474,8 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "64",
-    allow_undefined_symbols: true,
     prefer: true,
     system_ext_specific: true,
-
 }
 
 cc_prebuilt_library_shared {
@@ -30720,33 +30741,6 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libmnl_mtk",
-    stem: "libmnl",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/mt6789/libmnl.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "mt6789",
     prefer: true,
     soc_specific: true,
 }
